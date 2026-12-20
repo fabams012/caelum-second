@@ -1,3 +1,4 @@
+import { CaelumLogo } from './brand'
 import { footer } from '../content'
 
 export function Footer() {
@@ -18,9 +19,7 @@ export function Footer() {
             </div>
           ))}
         </div>
-        <p className="wordmark" aria-hidden="true">
-          caelum
-        </p>
+        <CaelumLogo className="wordmark" title="Caelum" />
         <div className="footer-base">
           <span>{footer.tagline}</span>
           <span>{footer.copyright}</span>
