@@ -8,7 +8,7 @@ export const nav = {
     { href: '#who', label: 'Who it’s for' },
     { href: '#example', label: 'Worked example' },
   ],
-  cta: { href: '#contact', label: 'Request a valuation' },
+  cta: { href: '#contact', label: 'Speak to us' },
 }
 
 export const hero = {
@@ -113,6 +113,7 @@ export type Module = {
 export const platform = {
   eyebrow: 'Platform',
   title: 'One engine from pledge to repayment',
+  cta: { href: '#contact', label: 'Speak to us' },
   modules: [
     {
       id: 'valuation',
@@ -228,7 +229,7 @@ export const example = {
 export const getStarted = {
   eyebrow: 'Get started',
   title: ['Value it properly.', 'Then lend.'],
-  primary: { href: '#contact', label: 'Request a valuation' },
+  primary: { href: '#contact', label: 'Speak to us' },
   secondary: { href: '#example', label: 'See the numbers' },
 }
 

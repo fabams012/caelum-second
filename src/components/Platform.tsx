@@ -69,7 +69,7 @@ export function Platform() {
               </div>
             ))}
           </dl>
-          <Button href="#contact">Request a valuation</Button>
+          <Button href={platform.cta.href}>{platform.cta.label}</Button>
         </article>
       </div>
     </section>
