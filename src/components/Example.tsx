@@ -2,7 +2,7 @@ import { useRef, type CSSProperties } from 'react'
 import { example } from '../content'
 import { easeInOut, easeOut, phase } from './anim'
 import { Iso, type Box } from './iso'
-import { Eyebrow } from './ui'
+import { Eyebrow, Figure } from './ui'
 import { useClock } from './useClock'
 
 // Every column is drawn to scale against the market value. When the steps come into view,
@@ -66,7 +66,9 @@ export function Example() {
                 className="example-figure"
               />
               <h3>{s.label}</h3>
-              <p className="value">{counted >= 1 ? s.value : naira(s.amount * easeOut(counted))}</p>
+              <p className="value">
+                <Figure value={counted >= 1 ? s.value : naira(s.amount * easeOut(counted))} fit={s.value} />
+              </p>
               <p className="note">{s.note}</p>
             </li>
           )
@@ -80,7 +82,9 @@ export function Example() {
         </div>
         <ol className="buffer-scale" ref={scaleRef} style={{ '--drawn': easeOut(drawn / 1.2) } as CSSProperties}>
           <li className="today">
-            <span className="at">{example.buffer.today}</span>
+            <span className="at">
+              <Figure value={example.buffer.today} />
+            </span>
             <span className="action">
               Today
               <span className="safe">

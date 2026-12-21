@@ -8,7 +8,11 @@ export function Assets() {
   return (
     <section className="section frame" id="assets">
       <Eyebrow>{assets.eyebrow}</Eyebrow>
-      <h2 className="h2">{assets.title}</h2>
+      <h2 className="h2">
+        {assets.title[0]}
+        <br />
+        {assets.title[1]}
+      </h2>
       <table className="asset-table">
         <colgroup>
           <col className="col-asset" />
