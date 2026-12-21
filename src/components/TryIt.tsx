@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { tryIt } from '../content'
 import { Iso, type Box } from './iso'
-import { Eyebrow } from './ui'
+import { Eyebrow, Figure } from './ui'
 
 export type Tried = { assetId: string; amount: number }
 
@@ -69,7 +69,7 @@ export function TryIt({ tried, onChange }: { tried: Tried; onChange: (next: Trie
   const rows = [
     { label: 'Haircut', value: `− ${percent(settled ? asset.haircut : haircut)}` },
     { label: 'Lending value', value: naira(lending) },
-    { label: 'Credit line', value: naira(line), strong: true },
+    { label: 'Credit line', value: naira(line), figure: true, strong: true },
   ]
 
   return (
@@ -112,7 +112,7 @@ export function TryIt({ tried, onChange }: { tried: Tried; onChange: (next: Trie
             {rows.map((r) => (
               <div key={r.label} className={r.strong ? 'strong' : undefined}>
                 <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
+                <dd>{r.figure ? <Figure value={r.value} /> : r.value}</dd>
               </div>
             ))}
           </dl>

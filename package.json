@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc -p . && vite build",
     "preview": "vite preview",
-    "check:slabs": "node scripts/slab-clearance.ts"
+    "check:slabs": "node scripts/slab-clearance.ts",
+    "images": "python3 scripts/halftone.py scripts/images.json"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

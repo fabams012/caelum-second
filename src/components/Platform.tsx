@@ -25,7 +25,11 @@ export function Platform() {
   return (
     <section className="section frame" id="platform">
       <Eyebrow>{platform.eyebrow}</Eyebrow>
-      <h2 className="h2">{platform.title}</h2>
+      <h2 className="h2">
+        {platform.title[0]}
+        <br />
+        {platform.title[1]}
+      </h2>
 
       <div className="platform" data-tone={index % 4} data-auto={auto}>
         <div className="platform-tabs" role="tablist" aria-label="Platform modules">
@@ -69,7 +73,7 @@ export function Platform() {
               </div>
             ))}
           </dl>
-          <Button href="#contact">Request a valuation</Button>
+          <Button href={platform.cta.href}>{platform.cta.label}</Button>
         </article>
       </div>
     </section>

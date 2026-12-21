@@ -1,0 +1,66 @@
+[
+  {
+    "src": "art/photos/statement.jpg",
+    "size": [
+      1440,
+      560
+    ],
+    "out": "public/photos/statement-wide.webp",
+    "regions": [
+      [
+        0,
+        0,
+        0.46,
+        1,
+        "red"
+      ],
+      [
+        0.46,
+        0,
+        0.621,
+        1,
+        "sage"
+      ],
+      [
+        0.621,
+        0,
+        1,
+        1,
+        "faint"
+      ]
+    ],
+    "cell": 7
+  },
+  {
+    "src": "art/photos/statement.jpg",
+    "size": [
+      720,
+      900
+    ],
+    "out": "public/photos/statement-tall.webp",
+    "regions": [
+      [
+        0,
+        0,
+        1,
+        0.379,
+        "faint"
+      ],
+      [
+        0,
+        0.379,
+        1,
+        0.54,
+        "sage"
+      ],
+      [
+        0,
+        0.54,
+        1,
+        1,
+        "red"
+      ]
+    ],
+    "cell": 6
+  }
+]

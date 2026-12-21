@@ -8,17 +8,23 @@
   --cell: #fafafa;
   --grid: #ededed;
   --dash: #b3b3b3;
-  --quiet: #8f8f8f;
   --safe: #40ff00;
   --safe-bg: #f7fff2;
   --safe-fg: #1f6b00;
   --sage: #e3e9e0;
   --slate: #e2e6ec;
-  --gold: #c9a84c;
+  /* Focus ring only: 4.8:1 on paper */
+  --gold: #8a6f1f;
+  --caelum-red: #ff5353;
+  /* Red as a word, rarely: 5.2:1 on paper */
+  --red-text: #c93434;
   /* Faint dot matrix laid over the tinted panels */
   --dot-matrix: radial-gradient(circle at 1px 1px, rgba(31, 31, 31, 0.1) 0.9px, transparent 1.3px);
   --gold-soft: #f1e6c4;
   --muted: #858585;
+  /* Grey text: 5.7:1 on paper, at least 4.5:1 on every tint */
+  --text-soft: #666666;
+  --footer-soft: #a8a69e;
   --faint: #b5b5b5;
   --rule: #e3e3e3;
   --gap: 12px;
@@ -237,7 +243,7 @@ textarea {
 }
 
 .nav-links a:hover {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .nav-cta {
@@ -334,7 +340,7 @@ textarea {
   font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .hero-field {
@@ -389,10 +395,23 @@ textarea {
 /* Logo wall */
 
 .logo-wall {
+  margin-top: var(--gap);
+}
+
+.logo-row {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: var(--gap);
-  margin-top: var(--gap);
+}
+
+.logo-row-copy {
+  display: none;
+}
+
+@keyframes logo-marquee {
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 .logo-wall li {
@@ -429,35 +448,69 @@ textarea {
 
 /* Statement */
 
+/* The statement on a photograph (brand book: imagery). Paper bars for the lead, an ink bar
+   for the line that matters, each cut to its line. The picture sits in the frame like the
+   other panels, and is split on the book's numbers: across on wide screens, down on phones. */
 .statement {
-  padding-top: 140px;
-  padding-bottom: 140px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: clamp(400px, 40vw, 560px);
+  margin-top: 40px;
+  padding: 0 48px;
+  background: var(--caelum-red);
+  overflow: hidden;
 }
 
-.statement p {
-  font-size: clamp(28px, 3.9vw, 56px);
-  line-height: 1.1;
+.statement picture,
+.statement img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.statement img {
+  object-fit: cover;
+}
+
+.statement-text {
+  position: relative;
+  max-width: 16em;
+  font-size: clamp(28px, 3.6vw, 52px);
+  text-wrap: pretty;
+  line-height: 1.32;
   letter-spacing: -0.02em;
-  text-indent: 24%;
-  max-width: 1360px;
+}
+
+.statement-text span {
+  padding: 0.02em 0.16em 0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .statement .lead {
+  background: var(--paper);
   color: var(--ink);
 }
 
-.statement .rest span {
-  color: var(--faint);
-  transition: color 0.35s;
-}
-
-.statement .rest span.lit {
-  color: var(--ink);
+.statement .rest {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .statement .rest span {
-    color: var(--ink);
+  .logo-row {
+    animation: none !important;
+  }
+
+  .logo-row-copy {
+    display: none !important;
+  }
+
+  .logo-wall {
+    overflow-x: auto;
   }
 
   .pulse {
@@ -520,7 +573,7 @@ textarea {
   font-size: 12px;
   font-stretch: 115%;
   letter-spacing: 0.06em;
-  color: var(--muted);
+  color: var(--text-soft);
   font-variant-numeric: tabular-nums;
 }
 
@@ -558,7 +611,7 @@ textarea {
   font-stretch: 115%;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-soft);
   border-bottom: 1px solid var(--ink);
 }
 
@@ -669,7 +722,7 @@ textarea {
 }
 
 .platform-tabs button:hover {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .platform-tabs button i {
@@ -821,7 +874,7 @@ textarea {
 
 .platform-card dt {
   flex: none;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .platform-card dd {
@@ -876,7 +929,7 @@ textarea {
 .example-steps h3 {
   font-size: 15px;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .example-steps .value,
@@ -886,6 +939,39 @@ textarea {
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* A Caelum figure: plate cut tight, red point, ₦ and % small and high */
+.fig {
+  display: inline-grid;
+  padding: 0.06em 0.12em 0.08em 0.08em;
+  line-height: 1;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.fig > span {
+  grid-area: 1 / 1;
+}
+
+.fig-fit {
+  visibility: hidden;
+}
+
+.fig-pt {
+  color: var(--caelum-red);
+}
+
+.fig sup {
+  font-size: 0.42em;
+  line-height: 1;
+  vertical-align: top;
+  letter-spacing: 0;
+  margin-right: 0.08em;
+}
+
+.fig sup:last-child {
+  margin: 0 0 0 0.06em;
 }
 
 .example-steps .note {
@@ -1149,7 +1235,7 @@ textarea {
   flex-direction: column;
   gap: 4px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .tryit-amount input {
@@ -1178,7 +1264,7 @@ textarea {
 }
 
 .tryit-result dt {
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .tryit-result dd {
@@ -1200,7 +1286,7 @@ textarea {
   right: 24px;
   bottom: 20px;
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 .tryit-stage {
@@ -1237,7 +1323,7 @@ textarea {
 .tryit-legend li::before {
   counter-increment: legend;
   content: '0' counter(legend) ' ';
-  color: var(--muted);
+  color: var(--text-soft);
 }
 
 /* Contact: the last thing before the footer, so it gets the room the footer would take */
@@ -1272,73 +1358,17 @@ textarea {
   color: #3b3a35;
 }
 
-.tryit-form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
+.contact-address {
+  justify-self: start;
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
 }
 
-.tryit-fields {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  width: 100%;
-}
-
-.tryit-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.tryit-field input {
-  padding: 6px 0 10px;
-  font-size: 17px;
-  color: var(--ink);
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.tryit-field input:focus {
-  border-bottom-color: var(--ink);
-}
-
-.tryit-field input:user-invalid {
-  border-bottom-color: #b3261e;
-}
-
-.form-error {
-  width: 100%;
-  font-size: 14px;
-  color: #b3261e;
-}
-
-.tryit-sent {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.tryit-sent h3 {
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.tryit-sent p {
-  margin-top: 4px;
-  color: var(--muted);
-}
-
-.sent-mark {
-  width: 88px;
-  height: 88px;
-  flex: none;
+.contact-address:hover {
+  border-bottom-color: var(--rule);
 }
 
 /* Footer */
@@ -1400,7 +1430,7 @@ textarea {
   margin-top: 40px;
   padding: 20px 0 28px;
   border-top: 1px solid #2c2c28;
-  color: #85837b;
+  color: var(--footer-soft);
   font-size: 15px;
 }
 
@@ -1412,8 +1442,30 @@ textarea {
     gap: 20px;
   }
 
+  /* Seven logos no longer fit one row: run them as a marquee that fades in and out at the edges */
   .logo-wall {
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .logo-row,
+  .logo-row-copy {
+    display: flex;
+    flex: none;
+    gap: 0;
+    animation: logo-marquee 30s linear infinite;
+  }
+
+  .logo-row li {
+    flex: none;
+    height: 88px;
+    padding: 0 32px;
+  }
+
+  .logo-wall:hover .logo-row {
+    animation-play-state: paused;
   }
 
   .audience {
@@ -1476,21 +1528,16 @@ textarea {
     height: 320px;
   }
 
-  .logo-wall {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .logo-wall li {
-    height: 84px;
+  .logo-row li {
+    height: 72px;
+    padding: 0 24px;
   }
 
   .statement {
-    padding-top: 96px;
-    padding-bottom: 96px;
-  }
-
-  .statement p {
-    text-indent: 0;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    justify-content: flex-start;
+    padding: 24px 16px;
   }
 
   .audience {
@@ -1536,7 +1583,7 @@ textarea {
     content: attr(data-label);
     display: block;
     font-size: 13px;
-    color: var(--muted);
+    color: var(--text-soft);
   }
 
   .audience li {
@@ -1575,11 +1622,69 @@ textarea {
     margin: 0 20px 20px;
   }
 
-  .example-figure {
-    height: 200px;
+  /* Phones: one step per row, drawing on the left. Every drawing keeps the same frame, so
+     the three still compare to scale down the column. */
+  .example-steps {
+    grid-template-columns: 1fr;
   }
 
-  .example-steps,
+  .example-steps li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 20px;
+    row-gap: 6px;
+    padding: 20px;
+  }
+
+  .example-steps .index {
+    grid-column: 1 / -1;
+  }
+
+  .example-figure {
+    grid-column: 1;
+    grid-row: 2 / span 3;
+    align-self: start;
+    height: 150px;
+    margin: 0;
+  }
+
+  .example-steps h3,
+  .example-steps .value,
+  .example-steps .note {
+    grid-column: 2;
+  }
+
+  .example-steps .value {
+    font-size: 26px;
+  }
+
+  /* Phones: the scale reads down the page as the buffer falls, one step per row */
+  .buffer-scale {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .buffer-scale li {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .buffer-scale li:first-child {
+    border-top-color: var(--ink);
+  }
+
+  .buffer-scale li::before {
+    display: none;
+  }
+
+  .buffer-scale .at {
+    font-size: 30px;
+  }
+
   .tryit-controls {
     padding-right: 0;
   }
@@ -1594,10 +1699,6 @@ textarea {
 
   .tryit-stage {
     height: 380px;
-  }
-
-  .tryit-fields {
-    grid-template-columns: 1fr;
   }
 
   .tryit-source {

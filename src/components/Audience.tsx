@@ -6,7 +6,11 @@ export function Audience() {
   return (
     <section className="section frame" id="who">
       <Eyebrow>{audience.eyebrow}</Eyebrow>
-      <h2 className="h2">{audience.title}</h2>
+      <h2 className="h2">
+        {audience.title[0]}
+        <br />
+        {audience.title[1]}
+      </h2>
       <ol className="audience">
         {audience.items.map((a, i) => {
           const Icon = audienceIcons[a.icon]

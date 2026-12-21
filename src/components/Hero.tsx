@@ -49,14 +49,25 @@ export function Hero() {
         <Slabs count={26} height={230} />
       </div>
 
-      <ul className="logo-wall" id="partners" aria-label="Partners">
-        {partners.map((p) => (
-          <li key={p.name} className={p.mark ? 'with-mark' : undefined}>
-            <img src={p.src} alt={p.mark ? '' : p.name} />
-            {p.mark && <span>{p.name}</span>}
-          </li>
-        ))}
-      </ul>
+      {/* One row on wide screens. Where seven logos can't fit, the row runs as a marquee: the
+          second copy closes the loop and is hidden from screen readers. */}
+      <div className="logo-wall" id="partners">
+        <PartnerRow />
+        <PartnerRow copy />
+      </div>
     </section>
+  )
+}
+
+function PartnerRow({ copy = false }: { copy?: boolean }) {
+  return (
+    <ul className={copy ? 'logo-row logo-row-copy' : 'logo-row'} aria-label={copy ? undefined : 'Partners'} aria-hidden={copy || undefined}>
+      {partners.map((p) => (
+        <li key={p.name} className={p.mark ? 'with-mark' : undefined}>
+          <img src={p.src} alt={p.mark || copy ? '' : p.name} />
+          {p.mark && <span>{p.name}</span>}
+        </li>
+      ))}
+    </ul>
   )
 }

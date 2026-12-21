@@ -8,7 +8,7 @@ export const nav = {
     { href: '#who', label: 'Who it’s for' },
     { href: '#example', label: 'Worked example' },
   ],
-  cta: { href: '#contact', label: 'Request a valuation' },
+  cta: { href: '#contact', label: 'Speak to us' },
 }
 
 export const hero = {
@@ -31,13 +31,14 @@ export const partners: Partner[] = [
 ]
 
 export const statement = {
+  photo: { wide: '/photos/statement-wide.webp', tall: '/photos/statement-tall.webp' },
   lead: 'Every secured loan is a bet on one number: what the asset is worth.',
   rest: 'Caelum makes that number true, and keeps it true for the life of the loan.',
 }
 
 export const assets = {
   eyebrow: 'Assets',
-  title: 'One method for every asset you lend against',
+  title: ['One method for every', 'asset you lend against.'],
   columns: { asset: 'Asset', valued: 'Valued from', haircut: 'Haircut driven by', marked: 'Re-marked' },
   other: {
     text: 'Lending against something not listed here? Tell us what it is and how it is bought and sold, and we will set out how we would value it.',
@@ -73,11 +74,11 @@ export const assets = {
 
 export const audience: {
   eyebrow: string
-  title: string
+  title: [string, string]
   items: { name: string; icon: AudienceIcon; body: string }[]
 } = {
   eyebrow: 'Who it’s for',
-  title: 'Built for the people who carry the credit risk',
+  title: ['Built for the people who', 'carry the credit risk.'],
   items: [
     {
       name: 'Banks and lenders',
@@ -112,7 +113,8 @@ export type Module = {
 
 export const platform = {
   eyebrow: 'Platform',
-  title: 'One engine from pledge to repayment',
+  title: ['One engine from', 'pledge to repayment.'],
+  cta: { href: '#contact', label: 'Speak to us' },
   modules: [
     {
       id: 'valuation',
@@ -228,7 +230,7 @@ export const example = {
 export const getStarted = {
   eyebrow: 'Get started',
   title: ['Value it properly.', 'Then lend.'],
-  primary: { href: '#contact', label: 'Request a valuation' },
+  primary: { href: '#contact', label: 'Speak to us' },
   secondary: { href: '#example', label: 'See the numbers' },
 }
 
@@ -250,8 +252,10 @@ export const tryIt = {
 export const contact = {
   eyebrow: 'Contact us',
   title: 'Talk to us about your book.',
-  body: 'Property, private shares or anything else you lend against. We reply by email, with the working.',
-  submit: 'Contact us',
+  body: 'Property, private shares or anything else you lend against. Email us and we reply with the working.',
+  to: 'business@caelum.africa',
+  cc: ['dayo@caelum.africa', 'bayo@caelum.africa'],
+  subject: 'Valuation request',
 }
 
 export const footer = {
