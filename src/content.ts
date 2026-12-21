@@ -252,8 +252,10 @@ export const tryIt = {
 export const contact = {
   eyebrow: 'Contact us',
   title: 'Talk to us about your book.',
-  body: 'Property, private shares or anything else you lend against. We reply by email, with the working.',
-  submit: 'Contact us',
+  body: 'Property, private shares or anything else you lend against. Email us and we reply with the working.',
+  to: 'business@caelum.africa',
+  cc: ['dayo@caelum.africa', 'bayo@caelum.africa'],
+  subject: 'Valuation request',
 }
 
 export const footer = {
