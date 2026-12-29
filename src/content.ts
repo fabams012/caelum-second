@@ -269,6 +269,7 @@ export const footer = {
       links: [
         { label: 'Assets', href: '#assets' },
         { label: 'Partners', href: '#partners' },
+        { label: 'Investors', href: 'https://investors.caelum.africa' },
         { label: 'Contact', href: '#contact' },
       ],
     },
